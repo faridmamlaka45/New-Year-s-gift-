@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل سنة وأنتِ طيبة!</title>
+    <!-- تضمين Tailwind CSS للحصول على تصميم متجاوب وأنيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين خط Google Fonts للخط Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7e6ff;
+            overflow: hidden; /* لمنع ظهور شريط التمرير عند ظهور الرسائل */
+        }
+        .message {
+            position: absolute;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            background: rgba(162, 28, 175, 0.7);
+            padding: 10px 20px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: fadeInOut 2s forwards;
+            white-space: nowrap;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(0); }
+            20% { opacity: 1; transform: translateY(-20px); }
+            80% { opacity: 1; transform: translateY(20px); }
+            100% { opacity: 0; transform: translateY(0); }
+        }
+        .heart {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #e53e3e;
+            transform: rotate(-45deg);
+            animation: heart-fall 10s linear infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e53e3e;
+        }
+        .heart::before {
+            top: -25px;
+            left: 0;
+        }
+        .heart::after {
+            top: 0;
+            left: 25px;
+        }
+        @keyframes heart-fall {
+            0% { transform: translateY(-10vh) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(-45deg); opacity: 0; }
+        }
+        .flower {
+            position: absolute;
+            animation: flower-fall 15s linear infinite;
+        }
+        @keyframes flower-fall {
+            0% { transform: translateY(-10vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(110vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-300 via-purple-300 to-red-300 flex items-center justify-center min-h-screen">
+
+    <main class="text-center p-8 bg-white/50 backdrop-blur-md rounded-3xl shadow-2xl border border-white/80 transition-all duration-500 hover:scale-105">
+        <h1 id="main-text" class="text-4xl sm:text-5xl font-extrabold text-pink-700">
+            كل سنة وأنتِ طيبة يا حبيبتي
+        </h1>
+        <p class="text-xl sm:text-2xl mt-4 font-semibold text-purple-800 animate-pulse">
+            يا أغلى ما في حياتي ❤️
+        </p>
+        <p class="text-lg sm:text-xl mt-6 font-bold text-gray-800">
+            عقبال مليون سنة وأنتِ معايا
+        </p>
+        <div class="mt-8">
+            <button id="show-message-btn" class="bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-purple-700 transform transition-transform duration-300 hover:scale-110">
+                أظهر المفاجأة 🎉
+            </button>
+        </div>
+    </main>
+
+    <!-- JavaScript لتوليد الرسائل والورود -->
+    <script>
+        const messages = [
+            'عيد ميلاد سعيد!',
+            'أحبكِ جدًا!',
+            'أتمنى لكِ يومًا رائعًا!',
+            'فرحة اليوم لا تكتمل إلا بكِ!',
+            'أنتِ الأجمل!',
+            'كل عام وأنتِ بخير!',
+            'يا أحلى هدية من ربنا!'
+        ];
+
+        const flowers = ['🌸', '🌺', '🌷', '🌼', '🌹', '🌻'];
+        const body = document.body;
+        const mainText = document.getElementById('main-text');
+        const showMessageBtn = document.getElementById('show-message-btn');
+
+        let messageInterval;
+        let flowerInterval;
+
+        // وظيفة لإظهار رسالة عشوائية في مكان عشوائي
+        function showRandomMessage() {
+            const messageText = messages[Math.floor(Math.random() * messages.length)];
+            const messageElement = document.createElement('div');
+            messageElement.textContent = messageText;
+            messageElement.className = 'message';
+            
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            messageElement.style.left = `${x}px`;
+            messageElement.style.top = `${y}px`;
+            
+            body.appendChild(messageElement);
+            
+            // إزالة الرسالة بعد انتهاء الحركة
+            setTimeout(() => {
+                messageElement.remove();
+            }, 2000);
+        }
+
+        // وظيفة لإظهار وردة عشوائية
+        function showRandomFlower() {
+            const flowerText = flowers[Math.floor(Math.random() * flowers.length)];
+            const flowerElement = document.createElement('div');
+            flowerElement.textContent = flowerText;
+            flowerElement.className = 'flower';
+            flowerElement.style.left = `${Math.random() * 100}vw`;
+            flowerElement.style.fontSize = `${1.5 + Math.random()}rem`;
+            flowerElement.style.animationDuration = `${10 + Math.random() * 10}s`;
+            
+            body.appendChild(flowerElement);
+            
+            setTimeout(() => {
+                flowerElement.remove();
+            }, 20000);
+        }
+
+        // وظيفة لإظهار قلب متحرك
+        function showRandomHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDuration = `${5 + Math.random() * 5}s`;
+            body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // بدء الاحتفال
+        showMessageBtn.addEventListener('click', () => {
+            // إخفاء الزر الرئيسي
+            showMessageBtn.classList.add('hidden');
+            mainText.textContent = 'كل سنة وأنتِ طيبة يا حبيبتي!';
+            
+            // بدء ظهور الرسائل والورود والقلوب
+            messageInterval = setInterval(showRandomMessage, 2000);
+            flowerInterval = setInterval(showRandomFlower, 500);
+            setInterval(showRandomHeart, 1000);
+        });
+    </script>
+
+</body>
+</html>
+
